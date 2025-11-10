@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risk Register Worksheet - Acme Corporation Security Assessment</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #1e3c72;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #2a5298;
+            padding-bottom: 10px;
+        }
+
+        .section h3 {
+            color: #2a5298;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        .company-info {
+            background: #e3f2fd;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .system-card {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .system-card h4 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .personnel-card {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .personnel-card h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+
+        .risk-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            table-layout: fixed;
+        }
+
+        .risk-table th,
+        .risk-table td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .risk-table th {
+            background: #2a5298;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .risk-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .fill-blank {
+            border: none;
+            border-bottom: 2px solid #2a5298;
+            background: transparent;
+            width: 100%;
+            padding: 5px;
+            font-size: 12px;
+            box-sizing: border-box;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        textarea.fill-blank {
+            min-height: 60px;
+            resize: vertical;
+            border: 1px solid #2a5298;
+            font-family: Arial, sans-serif;
+            line-height: 1.4;
+        }
+        
+        textarea.fill-blank-wide {
+            min-height: 80px;
+        }
+
+        .fill-blank-wide {
+            width: 100%;
+        }
+
+        .fill-blank-narrow {
+            width: 100%;
+            text-align: center;
+        }
+
+        .instructions-box {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .scoring-guide {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .scoring-guide table {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .scoring-guide th,
+        .scoring-guide td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .scoring-guide th {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .student-info {
+            background: #e9ecef;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .student-info table {
+            width: 100%;
+        }
+
+        .student-info td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                font-size: 10px;
+                max-width: 100%;
+                margin: 0;
+                padding: 10px;
+            }
+            
+            .section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .header {
+                background: #1e3c72 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 20px;
+            }
+            
+            .risk-table {
+                font-size: 9px;
+                page-break-inside: avoid;
+            }
+            
+            .risk-table th,
+            .risk-table td {
+                padding: 4px;
+                font-size: 9px;
+            }
+            
+            .fill-blank {
+                font-size: 9px;
+                padding: 2px;
+                border-bottom: 1px solid #2a5298;
+            }
+            
+            textarea.fill-blank {
+                border: 1px solid #2a5298;
+                min-height: 40px;
+                height: auto;
+                overflow: visible;
+            }
+            
+            .instructions-box,
+            .company-info,
+            .scoring-guide {
+                page-break-inside: avoid;
+            }
+            
+            /* Hide print button when printing */
+            button {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ Risk Register Worksheet</h1>
+        <p>CompTIA Security+ Risk Management Assessment</p>
+        <p><strong>Target Organization:</strong> Acme Corporation Security Assessment</p>
+    </div>
+
+    <div class="student-info">
+        <h3>Group Information</h3>
+        <table>
+            <tr>
+                <td><strong>Group Members:</strong></td>
+                <td><input type="text" class="fill-blank fill-blank-wide" placeholder="Enter all group member names"></td>
+            </tr>
+            <tr>
+                <td><strong>Date:</strong></td>
+                <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="instructions-box">
+        <h3>📋 Instructions</h3>
+        <p><strong>Complete this Risk Register Worksheet based on your red team penetration test simulation results.</strong></p>
+        <ol>
+            <li>Review the company information and systems inventory below</li>
+            <li>Use the vulnerabilities you discovered during the simulation</li>
+            <li><strong>For CVE vulnerabilities:</strong> Research each CVE using <a href="https://www.cve.org/" target="_blank" style="color: #2a5298; font-weight: bold;">https://www.cve.org/</a> to help you complete the vulnerability description and make informed risk determinations</li>
+            <li><strong>Utilize CVSS scores:</strong> Use the Common Vulnerability Scoring System (CVSS) scores to help determine likelihood and impact ratings. You are welcome to adjust your risk scores from what you selected in the simulation based on your research and analysis</li>
+            <li>Complete the risk register table with appropriate likelihood and impact scores (1-5 scale)</li>
+            <li>Provide realistic mitigation strategies and assign responsible parties</li>
+            <li>Submit this completed worksheet through Canvas for grading</li>
+        </ol>
+        <p style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;"><strong>Note:</strong> CVSS scores typically range from 0.0 to 10.0. Consider how these scores translate to your 1-5 likelihood and impact ratings when assessing risks.</p>
+    </div>
+
+    <div class="section">
+        <h2>📈 Company Overview - Acme Corporation</h2>
+        
+        <div class="company-info">
+            <h3>Business Profile</h3>
+            <p><strong>Company Name:</strong> Acme Corporation</p>
+            <p><strong>Industry:</strong> Manufacturing and Technology Solutions</p>
+            <p><strong>Number of Employees:</strong> 150+ staff members</p>
+            <p><strong>Annual Revenue:</strong> $25 Million USD</p>
+            <p><strong>Business Locations:</strong> Primary headquarters with remote workforce</p>
+            <p><strong>Primary Business Functions:</strong> Product manufacturing, customer relationship management, financial operations, research and development</p>
+        </div>
+
+        <h3>Regulatory Compliance Requirements</h3>
+        <ul>
+            <li><strong>SOX Compliance:</strong> Financial reporting and data integrity requirements</li>
+            <li><strong>PCI DSS:</strong> Payment card industry data security standards</li>
+            <li><strong>GDPR/CCPA:</strong> Customer data privacy and protection regulations</li>
+            <li><strong>Industry Standards:</strong> ISO 27001 information security management</li>
+        </ul>
+
+        <h3>Critical Business Processes</h3>
+        <ul>
+            <li><strong>Manufacturing Operations:</strong> Production line control systems and quality management</li>
+            <li><strong>Customer Data Management:</strong> CRM systems containing sensitive customer information</li>
+            <li><strong>Financial Systems:</strong> Accounting, payroll, and financial reporting systems</li>
+            <li><strong>Intellectual Property:</strong> Research data, product designs, and trade secrets</li>
+            <li><strong>Email Communications:</strong> Business-critical email and collaboration systems</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>💻 Systems Inventory</h2>
+        
+        <div class="systems-grid">
+            <div class="system-card">
+                <h4>Web Server (Apache)</h4>
+                <p><strong>IP Address:</strong> 192.168.1.10</p>
+                <p><strong>Operating System:</strong> Ubuntu 18.04 LTS</p>
+                <p><strong>Services:</strong> HTTP (80), HTTPS (443), SSH (22)</p>
+                <p><strong>Function:</strong> Customer-facing web applications and company website</p>
+                <p><strong>Data Classification:</strong> Public/Internal</p>
+                <p><strong>Criticality:</strong> High - Customer interface</p>
+            </div>
+
+            <div class="system-card">
+                <h4>Database Server (MySQL)</h4>
+                <p><strong>IP Address:</strong> 192.168.1.20</p>
+                <p><strong>Operating System:</strong> CentOS 7</p>
+                <p><strong>Services:</strong> MySQL (3306), SSH (22)</p>
+                <p><strong>Function:</strong> Customer records, financial data, inventory management</p>
+                <p><strong>Data Classification:</strong> Confidential/Restricted</p>
+                <p><strong>Criticality:</strong> Critical - Business data repository</p>
+            </div>
+
+            <div class="system-card">
+                <h4>File Server (SMB)</h4>
+                <p><strong>IP Address:</strong> 192.168.1.30</p>
+                <p><strong>Operating System:</strong> Windows Server 2012</p>
+                <p><strong>Services:</strong> SMB (445), RDP (3389)</p>
+                <p><strong>Function:</strong> Document storage, file sharing, collaboration</p>
+                <p><strong>Data Classification:</strong> Internal/Confidential</p>
+                <p><strong>Criticality:</strong> High - Document repository</p>
+            </div>
+
+            <div class="system-card">
+                <h4>Email Server (Exchange)</h4>
+                <p><strong>IP Address:</strong> 192.168.1.40</p>
+                <p><strong>Operating System:</strong> Windows Server 2016</p>
+                <p><strong>Services:</strong> SMTP (25), IMAP (993), POP3 (995)</p>
+                <p><strong>Function:</strong> Corporate email, calendar, communication</p>
+                <p><strong>Data Classification:</strong> Internal/Confidential</p>
+                <p><strong>Criticality:</strong> Critical - Business communication</p>
+            </div>
+
+            <div class="system-card">
+                <h4>Employee Workstation</h4>
+                <p><strong>IP Address:</strong> 192.168.1.100</p>
+                <p><strong>Operating System:</strong> Windows 10 Professional</p>
+                <p><strong>Services:</strong> RDP (3389), NetBIOS (139)</p>
+                <p><strong>Function:</strong> Employee productivity, application access</p>
+                <p><strong>Data Classification:</strong> Internal</p>
+                <p><strong>Criticality:</strong> Medium - User endpoint</p>
+            </div>
+
+            <div class="system-card">
+                <h4>Network Infrastructure</h4>
+                <p><strong>Components:</strong> Firewalls, switches, routers, wireless access points</p>
+                <p><strong>Function:</strong> Network connectivity, security perimeter</p>
+                <p><strong>Management:</strong> SNMP, web interfaces, console access</p>
+                <p><strong>Data Classification:</strong> Internal/Restricted</p>
+                <p><strong>Criticality:</strong> Critical - Network foundation</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>👥 Personnel and Responsibilities</h2>
+        
+        <div class="personnel-grid">
+            <div class="personnel-card">
+                <h4>Chief Information Security Officer (CISO)</h4>
+                <p>Overall security strategy and risk management oversight</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Chief Information Officer (CIO)</h4>
+                <p>IT infrastructure and technology operations leadership</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>IT Security Manager</h4>
+                <p>Day-to-day security operations and incident response</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Network Engineer</h4>
+                <p>Network infrastructure, firewall management, monitoring</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>System Administrator</h4>
+                <p>Server management, patch deployment, backup operations</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Security Engineer</h4>
+                <p>Vulnerability management, security tool configuration</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Application Developer</h4>
+                <p>Software development, code security, application patches</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Database Administrator</h4>
+                <p>Database security, access controls, data protection</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Help Desk Technician</h4>
+                <p>User support, endpoint management, initial incident triage</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Compliance Officer</h4>
+                <p>Regulatory compliance, audit coordination, policy enforcement</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>HR Security Coordinator</h4>
+                <p>Security awareness training, background checks, access reviews</p>
+            </div>
+
+            <div class="personnel-card">
+                <h4>Facilities Manager</h4>
+                <p>Physical security, access controls, environmental monitoring</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Risk Assessment Scoring Guide</h2>
+        
+        <div class="scoring-guide">
+            <h3>Likelihood Scale (Probability of Occurrence)</h3>
+            <table>
+                <tr>
+                    <th>Score</th>
+                    <th>Level</th>
+                    <th>Description</th>
+                    <th>Frequency</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Very Low</td>
+                    <td>Extremely unlikely to occur</td>
+                    <td>Once every 5+ years</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Low</td>
+                    <td>Unlikely to occur</td>
+                    <td>Once every 2-5 years</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Medium</td>
+                    <td>Possible to occur</td>
+                    <td>Once every 1-2 years</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>High</td>
+                    <td>Likely to occur</td>
+                    <td>Multiple times per year</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Very High</td>
+                    <td>Almost certain to occur</td>
+                    <td>Multiple times per month</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="scoring-guide">
+            <h3>Risk Rating Calculation</h3>
+            <p><strong>Risk Score = Likelihood × Impact</strong></p>
+            <table>
+                <tr>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                    <th>Management Response</th>
+                </tr>
+                <tr>
+                    <td>1-4</td>
+                    <td>Very Low</td>
+                    <td>Accept risk, monitor periodically</td>
+                </tr>
+                <tr>
+                    <td>5-9</td>
+                    <td>Low</td>
+                    <td>Accept with monitoring and review</td>
+                </tr>
+                <tr>
+                    <td>10-14</td>
+                    <td>Medium</td>
+                    <td>Mitigate risk, implement controls</td>
+                </tr>
+                <tr>
+                    <td>15-19</td>
+                    <td>High</td>
+                    <td>Immediate mitigation required</td>
+                </tr>
+                <tr>
+                    <td>20-25</td>
+                    <td>Critical</td>
+                    <td>Immediate action, senior management attention</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔍 Red Team Exercise Vulnerabilities</h2>
+        
+        <div class="instructions-box">
+            <h3>Important Instructions</h3>
+            <p><strong>Utilize the vulnerabilities you discovered during the red team penetration test simulation.</strong> Transfer your findings from the simulation directly into the comprehensive risk register below (RISK-001 through RISK-007).</p>
+            <p>Remember to:</p>
+            <ul style="margin-left: 20px; margin-top: 10px;">
+                <li>Research any CVE vulnerabilities using <a href="https://www.cve.org/" target="_blank" style="color: #2a5298; font-weight: bold;">https://www.cve.org/</a></li>
+                <li>Use CVSS scores to guide your likelihood and impact ratings</li>
+                <li>Document all discovered vulnerabilities (up to 7) in the risk register</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🔍 Internal Security Review Findings</h2>
+        <div class="company-info">
+            <p>During the internal security assessment conducted by the IT Security Manager and CISO, the following additional vulnerabilities were identified through policy reviews, interviews, and infrastructure analysis. These findings complement the external red team assessment results.</p>
+        </div>
+
+        <table class="risk-table">
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Finding ID</th>
+                    <th style="width: 25%;">Vulnerability/Gap</th>
+                    <th style="width: 15%;">Category</th>
+                    <th style="width: 20%;">Affected Area</th>
+                    <th style="width: 25%;">Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-001</strong></td>
+                    <td><strong>Absence of Patch Management Policy</strong></td>
+                    <td>Process</td>
+                    <td>All Systems</td>
+                    <td>No formal patch management schedule or testing procedures. Critical patches applied ad-hoc without change management.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-002</strong></td>
+                    <td><strong>Inadequate Security Awareness Training</strong></td>
+                    <td>Human Resources</td>
+                    <td>All Employees</td>
+                    <td>Security awareness training conducted only during onboarding. No ongoing phishing simulations or updated training materials.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-003</strong></td>
+                    <td><strong>Missing Incident Response Plan</strong></td>
+                    <td>Documentation</td>
+                    <td>Security Operations</td>
+                    <td>No formal incident response plan documented. Response procedures exist only in IT Security Manager's knowledge.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-004</strong></td>
+                    <td><strong>Insufficient Backup Testing</strong></td>
+                    <td>Process</td>
+                    <td>Data Management</td>
+                    <td>Backup systems in place but restoration procedures never tested. Last successful restore test was over 18 months ago.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-005</strong></td>
+                    <td><strong>Lack of Business Continuity Plan</strong></td>
+                    <td>Documentation</td>
+                    <td>Business Operations</td>
+                    <td>No documented business continuity or disaster recovery plan. No defined RTO/RPO metrics for critical systems.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-006</strong></td>
+                    <td><strong>Weak Password Policy Enforcement</strong></td>
+                    <td>Technical/Policy</td>
+                    <td>User Accounts</td>
+                    <td>Password policy exists but not technically enforced. No password complexity requirements in Active Directory.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-007</strong></td>
+                    <td><strong>Insufficient Access Review Process</strong></td>
+                    <td>Process</td>
+                    <td>User Access Management</td>
+                    <td>User access reviews conducted annually but lack documentation. No automated reporting for orphaned accounts.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-008</strong></td>
+                    <td><strong>Inadequate Network Segmentation</strong></td>
+                    <td>Technical</td>
+                    <td>Network Infrastructure</td>
+                    <td>Flat network architecture with minimal segmentation. Production and development systems share same network segments.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-009</strong></td>
+                    <td><strong>Missing Data Classification Policy</strong></td>
+                    <td>Documentation</td>
+                    <td>Data Management</td>
+                    <td>No formal data classification scheme. Employees unclear on handling requirements for sensitive information.</td>
+                </tr>
+                <tr style="background: #fff3cd;">
+                    <td><strong>INT-010</strong></td>
+                    <td><strong>Insufficient Vendor Security Assessments</strong></td>
+                    <td>Process</td>
+                    <td>Third-Party Management</td>
+                    <td>New vendors onboarded without security assessments. No ongoing monitoring of vendor security postures.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>📋 Comprehensive Risk Register</h2>
+        
+        <div class="instructions-box">
+            <h3>Completion Instructions</h3>
+            <p>Complete the comprehensive risk register below using <strong>BOTH</strong> your red team discovery results and the internal review findings provided above. Assess each vulnerability's likelihood and impact, provide detailed mitigation strategies, and assign appropriate responsible parties from the personnel list.</p>
+            <p><strong>Note:</strong> You should have approximately 17 total risks to assess (7 from red team exercise + 10 from internal review).</p>
+        </div>
+
+        <table class="risk-table">
+            <thead>
+                <tr>
+                    <th style="width: 6%;">Risk ID</th>
+                    <th style="width: 18%;">Vulnerability Description</th>
+                    <th style="width: 8%;">Likelihood (1-5)</th>
+                    <th style="width: 8%;">Impact (1-5)</th>
+                    <th style="width: 6%;">Risk Score</th>
+                    <th style="width: 8%;">Risk Level</th>
+                    <th style="width: 26%;">Mitigation Strategy</th>
+                    <th style="width: 12%;">Responsible Party</th>
+                    <th style="width: 8%;">Target Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>RISK-001</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-002</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-003</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-004</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-005</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-006</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-007</td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter vulnerability from red team exercise"></textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Responsible party"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                
+                <!-- Internal Review Findings Section -->
+                <tr style="background: #e3f2fd;">
+                    <td colspan="9" style="text-align: center; font-weight: bold; color: #1565c0; padding: 15px;">
+                        INTERNAL SECURITY REVIEW FINDINGS
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td>RISK-008</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Absence of Patch Management Policy</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="IT Security Manager"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-009</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Inadequate Security Awareness Training</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="HR Security Coordinator"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-010</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Missing Incident Response Plan</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="CISO"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-011</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Insufficient Backup Testing</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="System Administrator"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-012</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Lack of Business Continuity Plan</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="CIO"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-013</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Weak Password Policy Enforcement</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="System Administrator"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-014</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Insufficient Access Review Process</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="IT Security Manager"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-015</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Inadequate Network Segmentation</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Network Engineer"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-016</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Missing Data Classification Policy</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Compliance Officer"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+                <tr>
+                    <td>RISK-017</td>
+                    <td><textarea class="fill-blank fill-blank-wide" readonly style="background: #f8f9fa;">Insufficient Vendor Security Assessments</textarea></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="1-5"></td>
+                    <td><input type="text" class="fill-blank fill-blank-narrow" placeholder="Score"></td>
+                    <td><input type="text" class="fill-blank" placeholder="Level"></td>
+                    <td><textarea class="fill-blank fill-blank-wide" placeholder="Enter mitigation strategy"></textarea></td>
+                    <td><input type="text" class="fill-blank" placeholder="Compliance Officer"></td>
+                    <td><input type="text" class="fill-blank" placeholder="MM/DD/YYYY"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>📈 Risk Summary and Recommendations</h2>
+        
+        <h3>Executive Summary</h3>
+        <p><strong>Instructions:</strong> Provide a brief executive summary of the overall risk posture based on your assessment:</p>
+        <textarea style="width: 100%; min-height: 100px; padding: 10px; border: 2px solid #2a5298; border-radius: 5px;" 
+                  placeholder="Write a 3-4 sentence executive summary of the key risks and overall security posture..."></textarea>
+
+        <h3>Top 3 Priority Risks</h3>
+        <p><strong>Instructions:</strong> List the three highest-priority risks that require immediate attention:</p>
+        <ol>
+            <li><textarea class="fill-blank fill-blank-wide" placeholder="Highest priority risk and brief justification"></textarea></li>
+            <li><textarea class="fill-blank fill-blank-wide" placeholder="Second priority risk and brief justification"></textarea></li>
+            <li><textarea class="fill-blank fill-blank-wide" placeholder="Third priority risk and brief justification"></textarea></li>
+        </ol>
+
+        <h3>Overall Risk Management Recommendations</h3>
+        <p><strong>Instructions:</strong> Provide 3-5 strategic recommendations for improving the organization's security posture:</p>
+        <textarea style="width: 100%; min-height: 150px; padding: 10px; border: 2px solid #2a5298; border-radius: 5px;" 
+                  placeholder="Provide strategic recommendations such as security awareness training, patch management programs, network segmentation, incident response planning, etc."></textarea>
+    </div>
+
+    <div class="section">
+        <h2>✅ Submission Checklist</h2>
+        <p>Before submitting your completed Risk Register Worksheet, ensure you have:</p>
+        <ul style="list-style: none; padding-left: 0;">
+            <li><input type="checkbox"> Completed all group information fields</li>
+            <li><input type="checkbox"> <strong>Researched all CVE vulnerabilities using https://www.cve.org/ for accurate descriptions and risk assessments</strong></li>
+            <li><input type="checkbox"> <strong>Documented all vulnerabilities discovered during the red team simulation (up to 7)</strong></li>
+            <li><input type="checkbox"> <strong>Assessed all 10 internal review findings in the comprehensive risk register</strong></li>
+            <li><input type="checkbox"> Assigned appropriate likelihood and impact scores using the provided scale and CVSS scores as guidance</li>
+            <li><input type="checkbox"> Calculated accurate risk scores and determined risk levels for all 17 risks</li>
+            <li><input type="checkbox"> Provided detailed and realistic mitigation strategies for both technical and process vulnerabilities</li>
+            <li><input type="checkbox"> Assigned appropriate responsible parties from the personnel list</li>
+            <li><input type="checkbox"> Set realistic target dates for risk mitigation (consider complexity and resources)</li>
+            <li><input type="checkbox"> Completed the executive summary addressing both red team and internal findings</li>
+            <li><input type="checkbox"> Listed the top 3 priority risks from your comprehensive assessment</li>
+            <li><input type="checkbox"> Provided strategic recommendations that address both technical and organizational weaknesses</li>
+            <li><input type="checkbox"> Reviewed the entire document for completeness, accuracy, and professional presentation</li>
+        </ul>
+        
+        <div style="background: #e3f2fd; border-left: 5px solid #2196f3; padding: 20px; margin: 20px 0; border-radius: 5px;">
+            <h4>📊 Expected Assessment Scope</h4>
+            <p><strong>Total Risk Assessment:</strong> Approximately 17 risks</p>
+            <ul style="margin-left: 20px;">
+                <li><strong>Red Team Findings:</strong> 1-7 vulnerabilities (based on simulation performance)</li>
+                <li><strong>Internal Review Findings:</strong> 10 vulnerabilities (process, documentation, technical)</li>
+            </ul>
+            <p><strong>Assessment Categories:</strong> Technical vulnerabilities, process gaps, documentation deficiencies, policy weaknesses</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-calculate risk scores when likelihood and impact are entered
+        document.addEventListener('input', function(e) {
+            if (e.target.classList.contains('fill-blank-narrow') && e.target.placeholder === '1-5') {
+                const row = e.target.closest('tr');
+                const likelihoodInput = row.querySelector('td:nth-child(4) input');
+                const impactInput = row.querySelector('td:nth-child(5) input');
+                const scoreInput = row.querySelector('td:nth-child(6) input');
+                const levelInput = row.querySelector('td:nth-child(7) input');
+                
+                const likelihood = parseInt(likelihoodInput.value);
+                const impact = parseInt(impactInput.value);
+                
+                if (likelihood >= 1 && likelihood <= 5 && impact >= 1 && impact <= 5) {
+                    const score = likelihood * impact;
+                    scoreInput.value = score;
+                    
+                    // Determine risk level
+                    let level = '';
+                    if (score >= 20) level = 'Critical';
+                    else if (score >= 15) level = 'High';
+                    else if (score >= 10) level = 'Medium';
+                    else if (score >= 5) level = 'Low';
+                    else level = 'Very Low';
+                    
+                    levelInput.value = level;
+                }
+            }
+        });
+
+        // Print functionality
+        function printWorksheet() {
+            window.print();
+        }
+
+        // Add print button
+        window.onload = function() {
+            const printButton = document.createElement('button');
+            printButton.innerHTML = '🖨️ Print Worksheet';
+            printButton.style.cssText = 'position: fixed; top: 20px; right: 20px; background: #2a5298; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; z-index: 1000;';
+            printButton.onclick = printWorksheet;
+            document.body.appendChild(printButton);
+        };
+    </script>
+</body>
+</html>
